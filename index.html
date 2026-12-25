@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Portal Jadual Waktu 2027 — SK Tandek, Kota Marudu</title>
-<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=nQ7WpKmUazo5w8EtVGD1AeGQJOhsNkafuz8j5vn_meomiq8dzam9-KKlEbpljDORWu2Lnf2O28FWzFmt__gMZ67U9P7w46tTE5iROia7vA3ekFFn9Iti5C2kLxo3lC0x_SHugato9eVpQ57PJ1wIRR6MrR62Mm-07plh5C7S4LYBGmLdHDUG_907MBLzIt-5ZE40ygU4MYYCySuX8hXHSzJwjREOApL1gV00l9N5_SRrnfHREMefWwhwikFr9oCvz2OLythBI-vj0W8SBbs4BNT5habJEIDjD5grBXVEbU3SvrJioCkZlu3qLHAQXVEM" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=aC7rxYBudbkfJu75N3uPR8MyAJxc1msZ4RuEA3yKkz3t-bL_eZMbRIZaFkOyOIJ4Y3O_3kwTUNV_rS2MCdRK5PVd7KJLyaJ6s_-5HiU6TNWDli1iIqis3xx9IAAKnSy9ckbrPk6HbK0Qp0aeIYIDfsPbyxH3q9Jvj_yJAEvEhYzJgjT2uiRmBHQTbTH6KsSDd70fsq5boeW6K0bWrKei6F6s7o33bi25VLLb6SJQDlP6f_7nMr-jtkw8aDECaQGgjGLwX0mq_73-r3Pxtc8kTYo-rB-zwvh83xZKF827_QniB1pOFWd6k2-yMPa4bfh2" charset="UTF-8"></script><style>
   :root {
     --bg: #070d19;
     --bg2: #0f1a2e;
@@ -381,36 +381,126 @@
 
   #print-all-container { display: none; }
 
+  .action-btns, .induk-mode-pair, .lapang-selects { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .swipe-hint { display: none; font-size: 0.72rem; color: #7dd3fc; text-align: center; margin-top: 8px; opacity: 0.85; }
+
   /* ==================== MOBILE BREAKPOINTS ==================== */
   @media (max-width: 780px) {
-    body { padding: 10px; }
-    .hero { padding: 12px 14px; gap: 10px; }
-    .logo-box { width: 46px; height: 46px; }
-    .brand h1 { font-size: 1rem; }
-    .motto-tag { display: block; margin-left: 0; margin-top: 2px; font-size: 0.73rem; }
+    html, body { overflow-x: hidden; }
+    body {
+      padding: 10px 10px calc(84px + env(safe-area-inset-bottom)) 10px;
+    }
+    .hero {
+      padding: 12px 13px; gap: 10px; margin-bottom: 10px; border-radius: 14px;
+    }
+    .brand { gap: 10px; width: 100%; }
+    .logo-box { width: 44px; height: 44px; border-radius: 11px; }
+    .brand h1 { font-size: 0.98rem; line-height: 1.2; }
+    .motto-tag { display: block; margin-left: 0; margin-top: 2px; font-size: 0.72rem; }
     .brand p { display: none; }
-    .hero-actions { width: 100%; justify-content: space-between; }
-    .nav { grid-template-columns: repeat(2, 1fr); gap: 7px; }
-    .nav-btn { font-size: 0.82rem; padding: 10px 8px; }
+    .hero-actions {
+      width: 100%; justify-content: space-between; gap: 6px;
+      padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .chip-live { font-size: 0.72rem; padding: 5px 9px; }
+    .hero-actions .btn { min-height: 36px; padding: 6px 10px; font-size: 0.76rem; }
+
+    /* Sticky App-Like Bottom Navigation Bar */
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 800;
+      margin: 0; gap: 4px;
+      padding: 7px 8px calc(8px + env(safe-area-inset-bottom)) 8px;
+      background: rgba(9, 15, 28, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.55);
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      flex-direction: column; gap: 2px; padding: 7px 4px; min-height: 50px;
+      border-radius: 11px; font-size: 0.72rem; border-color: transparent;
+      background: transparent;
+    }
+    .nav-btn:hover { transform: none; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.92), rgba(2, 132, 199, 0.92));
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+    }
+    .nav-ico { font-size: 1.15rem; line-height: 1; }
+    .nav-cnt { display: none; }
+
     .panel { padding: 12px; border-radius: 14px; }
-    .sheet-card { padding: 11px; }
-    .sheet-hdr { padding: 10px 12px; }
+    .sheet-card { padding: 11px; border-radius: 12px; }
+    .sheet-hdr { padding: 10px 12px; gap: 8px; margin-bottom: 10px; }
     .sheet-hdr h2 { font-size: 0.96rem; }
-    .toolbar { gap: 8px; }
-    .controls-group { width: 100%; }
-    .controls-group .input, .controls-group select.input { flex: 1 1 140px; min-width: 0; }
-    .pill-bar { max-height: 92px; }
+    .sheet-hdr .meta-line { font-size: 0.76rem; }
+    .stat-pill { font-size: 0.71rem; padding: 3px 8px; }
+
+    /* Prevent iOS Safari auto-zoom (16px font) & stack inputs cleanly */
+    .toolbar { gap: 10px; margin-bottom: 10px; }
+    .controls-group { width: 100%; gap: 8px; }
+    .input, select.input {
+      font-size: 16px; min-height: 44px; padding: 9px 12px;
+    }
+    .search-group { flex-direction: column; align-items: stretch; }
+    .search-group .input, .search-group select.input { width: 100%; flex: none; }
+
+    .action-group { flex-direction: column; align-items: stretch; gap: 8px; }
+    .view-switch { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .view-switch button { min-height: 38px; font-size: 0.82rem; padding: 7px 8px; }
+    .action-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; width: 100%; }
+    .action-btns .btn { width: 100%; min-height: 42px; font-size: 0.8rem; padding: 8px 8px; }
+
+    /* Horizontal swipeable class pills + neat filter/day grids */
+    #kelasFilterBar {
+      width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; overflow: visible; padding: 0;
+    }
+    #kelasFilterBar .pill { padding: 7px 4px; font-size: 0.74rem; text-align: center; min-height: 38px; }
+    #kelasPills {
+      flex-wrap: nowrap; overflow-x: auto; max-height: none;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      padding: 2px 2px 6px 2px; gap: 7px; scroll-snap-type: x proximity;
+    }
+    #kelasPills::-webkit-scrollbar { display: none; }
+    #kelasPills .pill { flex: 0 0 auto; min-height: 38px; padding: 7px 14px; scroll-snap-align: start; }
+
+    .induk-top-group, .induk-search-group, .lapang-group { flex-direction: column; align-items: stretch; }
+    .induk-mode-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; width: 100%; }
+    .induk-mode-pair .pill { min-height: 40px; }
+    .day-strip {
+      width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
+      padding: 0; overflow: visible;
+    }
+    .day-strip .pill { padding: 7px 2px; text-align: center; min-height: 38px; font-size: 0.76rem; }
+    .induk-search-group .input, .induk-search-group .btn { width: 100%; min-height: 42px; }
+    .lapang-selects { flex-direction: column; align-items: stretch; width: 100%; }
+    .lapang-selects select.input { width: 100%; }
+
+    .day-tab { min-height: 46px; padding: 7px 2px; }
+    .tl-card { padding: 11px 12px; gap: 10px; }
+    .tl-time { min-width: 82px; padding-right: 9px; }
+    .swipe-hint { display: block; }
     .scroll-hint { display: flex; }
-    .checker-grid { grid-template-columns: 1fr; }
+
+    /* Compact table readability when user taps Jadual Penuh or Induk on phone */
+    table { font-size: 0.74rem; }
+    th, td { padding: 6px 4px; }
+    .cell-subj { font-size: 0.77rem; }
+
+    .checker-grid { grid-template-columns: 1fr; gap: 10px; }
+    .free-item, .busy-item { padding: 8px 11px; font-size: 0.81rem; }
     .field-row { grid-template-columns: 1fr; }
-    footer { justify-content: center; text-align: center; }
+    .modal-box { padding: 16px; border-radius: 16px; }
+    .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    footer { justify-content: center; text-align: center; font-size: 0.72rem; margin-top: 12px; }
   }
-  @media (max-width: 440px) {
-    .tl-card { padding: 9px 10px; gap: 9px; }
-    .tl-time { min-width: 78px; padding-right: 8px; }
-    .tl-time .clock { font-size: 0.78rem; }
+  @media (max-width: 420px) {
+    .tl-card { padding: 10px; gap: 8px; }
+    .tl-time { min-width: 74px; padding-right: 7px; }
+    .tl-time .clock { font-size: 0.77rem; }
     .tl-title { font-size: 0.89rem; }
-    .btn { padding: 7px 10px; font-size: 0.77rem; }
+    .tl-sub { font-size: 0.75rem; }
   }
 
   /* =========================================================
@@ -528,29 +618,31 @@
     </div>
   </header>
 
-  <nav class="nav">
-    <button class="nav-btn active" id="nav-guru" onclick="showTab('guru')">👩‍🏫 Guru (32)</button>
-    <button class="nav-btn" id="nav-kelas" onclick="showTab('kelas')">📚 Kelas (17)</button>
-    <button class="nav-btn" id="nav-induk" onclick="showTab('induk')">🏫 Induk Harian</button>
-    <button class="nav-btn" id="nav-lapang" onclick="showTab('lapang')">🔍 Guru Lapang</button>
+  <nav class="nav" aria-label="Navigasi Utama">
+    <button class="nav-btn active" id="nav-guru" onclick="showTab('guru')"><span class="nav-ico">👩‍🏫</span><span class="nav-lbl">Guru <span class="nav-cnt">(32)</span></span></button>
+    <button class="nav-btn" id="nav-kelas" onclick="showTab('kelas')"><span class="nav-ico">📚</span><span class="nav-lbl">Kelas <span class="nav-cnt">(17)</span></span></button>
+    <button class="nav-btn" id="nav-induk" onclick="showTab('induk')"><span class="nav-ico">🏫</span><span class="nav-lbl">Induk<span class="nav-cnt"> Harian</span></span></button>
+    <button class="nav-btn" id="nav-lapang" onclick="showTab('lapang')"><span class="nav-ico">🔍</span><span class="nav-lbl">Lapang</span></button>
   </nav>
 
   <!-- TAB 1: JADUAL GURU -->
   <section id="tab-guru" class="panel active">
     <div class="toolbar">
-      <div class="controls-group">
-        <input class="input" id="guruSearch" placeholder="🔍 Cari nama / kod guru..." oninput="filterGuruDropdown()">
-        <select class="input" id="guruSelect" onchange="selectGuru(this.value)"></select>
+      <div class="controls-group search-group">
+        <input class="input" id="guruSearch" type="search" placeholder="🔍 Cari nama / kod guru..." oninput="filterGuruDropdown()">
+        <select class="input" id="guruSelect" aria-label="Pilih Nama Guru" onchange="selectGuru(this.value)"></select>
       </div>
-      <div class="controls-group">
+      <div class="controls-group action-group">
         <div class="view-switch" id="guruViewSwitch">
           <button id="gv-cards" onclick="setViewMode('cards')">📱 Kad Harian</button>
           <button id="gv-table" onclick="setViewMode('table')">📊 Jadual Penuh</button>
         </div>
-        <button class="btn amber" id="btnPinGuru" onclick="togglePin('guru')">⭐ Jadual Saya</button>
-        <button class="btn teal" onclick="copyShareLink('guru')">🔗 Salin</button>
-        <button class="btn wa" onclick="shareWhatsApp('guru')">💬 Kongsi</button>
-        <button class="btn" onclick="printSingle()">🖨️ Cetak A4</button>
+        <div class="action-btns">
+          <button class="btn amber" id="btnPinGuru" onclick="togglePin('guru')">⭐ Jadual Saya</button>
+          <button class="btn teal" onclick="copyShareLink('guru')">🔗 Salin</button>
+          <button class="btn wa" onclick="shareWhatsApp('guru')">💬 Kongsi</button>
+          <button class="btn" onclick="printSingle()">🖨️ Cetak A4</button>
+        </div>
       </div>
     </div>
     <div id="guruContent"></div>
@@ -567,15 +659,17 @@
           <button class="pill" onclick="setKelasCat('Khas', this)">Pra/PPKI</button>
         </div>
       </div>
-      <div class="controls-group">
+      <div class="controls-group action-group">
         <div class="view-switch" id="kelasViewSwitch">
           <button id="kv-cards" onclick="setViewMode('cards')">📱 Kad Harian</button>
           <button id="kv-table" onclick="setViewMode('table')">📊 Jadual Penuh</button>
         </div>
-        <button class="btn amber" id="btnPinKelas" onclick="togglePin('kelas')">⭐ Kelas Saya</button>
-        <button class="btn teal" onclick="copyShareLink('kelas')">🔗 Salin</button>
-        <button class="btn wa" onclick="shareWhatsApp('kelas')">💬 Kongsi</button>
-        <button class="btn" onclick="printSingle()">🖨️ Cetak A4</button>
+        <div class="action-btns">
+          <button class="btn amber" id="btnPinKelas" onclick="togglePin('kelas')">⭐ Kelas Saya</button>
+          <button class="btn teal" onclick="copyShareLink('kelas')">🔗 Salin</button>
+          <button class="btn wa" onclick="shareWhatsApp('kelas')">💬 Kongsi</button>
+          <button class="btn" onclick="printSingle()">🖨️ Cetak A4</button>
+        </div>
       </div>
     </div>
     <div class="pill-bar" id="kelasPills"></div>
@@ -585,13 +679,15 @@
   <!-- TAB 3: JADUAL INDUK -->
   <section id="tab-induk" class="panel">
     <div class="toolbar">
-      <div class="controls-group">
-        <button class="pill active" id="btnIndukKelas" onclick="setIndukMode('kelas')">🏫 Induk Kelas</button>
-        <button class="pill" id="btnIndukGuru" onclick="setIndukMode('guru')">👩‍🏫 Induk Guru</button>
-        <div class="pill-bar" style="margin:0;max-height:none" id="indukDayPills"></div>
+      <div class="controls-group induk-top-group">
+        <div class="induk-mode-pair">
+          <button class="pill active" id="btnIndukKelas" onclick="setIndukMode('kelas')">🏫 Induk Kelas</button>
+          <button class="pill" id="btnIndukGuru" onclick="setIndukMode('guru')">👩‍🏫 Induk Guru</button>
+        </div>
+        <div class="pill-bar day-strip" style="margin:0;max-height:none" id="indukDayPills"></div>
       </div>
-      <div class="controls-group">
-        <input class="input" id="indukHighlight" placeholder="✨ Sorot guru/subjek (cth: PJ, JT)..." oninput="renderInduk()">
+      <div class="controls-group induk-search-group">
+        <input class="input" id="indukHighlight" type="search" placeholder="✨ Sorot guru/subjek (cth: PJ, JT)..." oninput="renderInduk()">
         <button class="btn" onclick="printSingle()">🖨️ Cetak Induk A4</button>
       </div>
     </div>
@@ -601,13 +697,15 @@
   <!-- TAB 4: SEMAK GURU LAPANG -->
   <section id="tab-lapang" class="panel">
     <div class="toolbar">
-      <div class="controls-group">
-        <div class="pill-bar" style="margin:0;max-height:none" id="lapangDayPills"></div>
-        <select class="input" id="lapangPeriod" onchange="renderLapang()"></select>
-        <select class="input" id="lapangTier" onchange="renderLapang()">
-          <option value="T26">Rujuk Masa Tahun 2–6</option>
-          <option value="T1">Rujuk Masa Tahun 1 (1A–1B)</option>
-        </select>
+      <div class="controls-group lapang-group">
+        <div class="pill-bar day-strip" style="margin:0;max-height:none" id="lapangDayPills"></div>
+        <div class="lapang-selects">
+          <select class="input" id="lapangPeriod" aria-label="Pilih Blok Masa" onchange="renderLapang()"></select>
+          <select class="input" id="lapangTier" aria-label="Rujukan Tahap" onchange="renderLapang()">
+            <option value="T26">Rujuk Masa Tahun 2–6</option>
+            <option value="T1">Rujuk Masa Tahun 1 (1A–1B)</option>
+          </select>
+        </div>
       </div>
       <div style="font-size:0.78rem;color:#94a3b8">Mengambil kira pertindihan 15-minit sebenar Tahun 1 &amp; Tahun 2–6</div>
     </div>
@@ -702,7 +800,7 @@ let curIndukDay = 0;
 let curLapangDay = 0;
 let curLapangP = 1;
 let isPrintBW = false;
-let viewMode = (window.innerWidth <= 720) ? 'cards' : 'table';
+let viewMode = (window.innerWidth <= 780) ? 'cards' : 'table';
 let curCardDay = 0;
 let isAdminUnlocked = false;
 
@@ -973,7 +1071,10 @@ function showTab(id, skipHash) {
   if (id === 'induk') renderInduk();
   if (id === 'lapang') renderLapang();
   updatePinButtons();
-  if (!skipHash) updateUrlHash();
+  if (!skipHash) {
+    updateUrlHash();
+    if (window.innerWidth <= 780) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function updateUrlHash() {
@@ -1121,7 +1222,7 @@ function buildTeacherMobileCards(tm) {
       `;
     });
   }
-  html += `</div></div>`;
+  html += `</div><div class="swipe-hint">👆 Leret kiri / kanan pada jadual untuk tukar hari</div></div>`;
   return html;
 }
 
@@ -1192,7 +1293,7 @@ function buildClassMobileCards(cm) {
       `;
     }
   }
-  html += `</div></div>`;
+  html += `</div><div class="swipe-hint">👆 Leret kiri / kanan pada jadual untuk tukar hari</div></div>`;
   return html;
 }
 
@@ -1714,6 +1815,25 @@ renderIndukDayPills();
 initLapangControls();
 applyDeepLink();
 window.addEventListener('hashchange', applyDeepLink);
+
+/* ==================== MOBILE TOUCH SWIPE (KAD HARIAN) ==================== */
+let _touchX = 0, _touchY = 0;
+document.addEventListener('touchstart', e => {
+  const tl = e.target.closest('.mobile-cards-block');
+  if (!tl || !e.changedTouches.length) { _touchX = 0; return; }
+  _touchX = e.changedTouches[0].screenX;
+  _touchY = e.changedTouches[0].screenY;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if (!_touchX || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].screenX - _touchX;
+  const dy = e.changedTouches[0].screenY - _touchY;
+  _touchX = 0;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0 && curCardDay < 4) setCardDay(curCardDay + 1);
+    else if (dx > 0 && curCardDay > 0) setCardDay(curCardDay - 1);
+  }
+}, { passive: true });
 </script>
 </body>
 </html>
